@@ -12,6 +12,43 @@ function trackThen(name, params, next) {
   setTimeout(go, 500);
 }
 
+// Cookie consent banner. The default (set in head.html) depends on region;
+// a choice saved here overrides it on every later page view.
+(function () {
+  const banner = document.getElementById('consent-banner');
+  if (!banner) return;
+  const KEY = 'fmar_consent';
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+
+  const clearGaCookies = () => {
+    const host = location.hostname.replace(/^www\./, '');
+    document.cookie.split(';').map(c => c.split('=')[0].trim())
+      .filter(n => n === '_ga' || n.startsWith('_ga_') || n === '_gid')
+      .forEach(n => {
+        [host, '.' + host, ''].forEach(d => {
+          document.cookie = n + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '');
+        });
+      });
+  };
+
+  const choose = value => {
+    try { localStorage.setItem(KEY, JSON.stringify({ analytics: value, ts: Date.now() })); } catch (e) {}
+    if (typeof gtag === 'function') gtag('consent', 'update', { analytics_storage: value });
+    if (value === 'denied') clearGaCookies();
+    banner.hidden = true;
+  };
+
+  banner.querySelectorAll('[data-consent]').forEach(btn => {
+    btn.addEventListener('click', () => choose(btn.dataset.consent));
+  });
+  document.querySelectorAll('[data-consent-open]').forEach(btn => {
+    btn.addEventListener('click', () => { banner.hidden = false; });
+  });
+
+  if (!saved) banner.hidden = false;
+})();
+
 // FAQ accordion
 document.querySelectorAll('.faq-question').forEach(btn => {
   btn.addEventListener('click', () => {

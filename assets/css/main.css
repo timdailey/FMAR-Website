@@ -1088,3 +1088,42 @@ h3 { line-height: 1.3; }
   .site-nav a:not(.btn-nav) { display: none; }
   .section { padding: 3.5rem 0; }
 }
+
+/* ── Cookie consent banner ── */
+.consent-banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1000;
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  flex-wrap: wrap;
+  padding: 1rem 1.25rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 30px rgba(13, 20, 38, 0.15);
+}
+.consent-banner[hidden] { display: none; }
+.consent-text {
+  flex: 1 1 320px;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-text-dark);
+}
+.consent-actions { display: flex; gap: 0.75rem; flex-shrink: 0; }
+.footer-link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: 0.875rem;
+  color: rgba(255,255,255,0.5);
+  text-align: left;
+  cursor: pointer;
+}
+.footer-link-btn:hover { color: #fff; }
