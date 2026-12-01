@@ -12,6 +12,43 @@ function trackThen(name, params, next) {
   setTimeout(go, 500);
 }
 
+// Cookie consent banner. The default (set in head.html) depends on region;
+// a choice saved here overrides it on every later page view.
+(function () {
+  const banner = document.getElementById('consent-banner');
+  if (!banner) return;
+  const KEY = 'fmar_consent';
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+
+  const clearGaCookies = () => {
+    const host = location.hostname.replace(/^www\./, '');
+    document.cookie.split(';').map(c => c.split('=')[0].trim())
+      .filter(n => n === '_ga' || n.startsWith('_ga_') || n === '_gid')
+      .forEach(n => {
+        [host, '.' + host, ''].forEach(d => {
+          document.cookie = n + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '');
+        });
+      });
+  };
+
+  const choose = value => {
+    try { localStorage.setItem(KEY, JSON.stringify({ analytics: value, ts: Date.now() })); } catch (e) {}
+    if (typeof gtag === 'function') gtag('consent', 'update', { analytics_storage: value });
+    if (value === 'denied') clearGaCookies();
+    banner.hidden = true;
+  };
+
+  banner.querySelectorAll('[data-consent]').forEach(btn => {
+    btn.addEventListener('click', () => choose(btn.dataset.consent));
+  });
+  document.querySelectorAll('[data-consent-open]').forEach(btn => {
+    btn.addEventListener('click', () => { banner.hidden = false; });
+  });
+
+  if (!saved) banner.hidden = false;
+})();
+
 // FAQ accordion
 document.querySelectorAll('.faq-question').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -38,11 +75,81 @@ document.addEventListener('click', e => {
   track('cta_click', { cta_location: location });
 });
 
-// Form engagement — first focus in each webhook form
+// Form engagement and abandonment for each webhook form.
+// Only field names and counts are sent, never what the visitor typed.
+const formState = new WeakMap();
+
+function fieldName(el) {
+  return el.name || el.id || 'unknown';
+}
+
 document.querySelectorAll('form[data-webhook]').forEach(form => {
-  form.addEventListener('focusin', () => {
-    track('form_start', { form_id: form.dataset.formId || 'unknown' });
-  }, { once: true });
+  const formId = form.dataset.formId || 'unknown';
+  const fields = Array.from(form.querySelectorAll('input, select, textarea'))
+    .filter(el => el.type !== 'hidden' && el.type !== 'submit');
+  const state = {
+    started: false,
+    submitted: false,
+    abandonSent: false,
+    lastField: null,
+    completed: new Set(),
+  };
+  formState.set(form, state);
+
+  form.addEventListener('focusin', e => {
+    if (!fields.includes(e.target)) return;
+    state.lastField = fieldName(e.target);
+    if (!state.started) {
+      state.started = true;
+      track('form_start', { form_id: formId, first_field: state.lastField });
+    }
+  });
+
+  // A field counts as completed the first time it is left with a valid value
+  const markComplete = el => {
+    if (!fields.includes(el)) return;
+    const filled = el.type === 'checkbox' ? el.checked : el.value.trim() !== '';
+    const name = fieldName(el);
+    if (!filled || !el.validity.valid || state.completed.has(name)) return;
+    state.completed.add(name);
+    track('form_field_complete', {
+      form_id: formId,
+      field_name: name,
+      field_position: fields.indexOf(el) + 1,
+    });
+  };
+  form.addEventListener('focusout', e => markComplete(e.target));
+  form.addEventListener('change', e => { if (e.target.type === 'checkbox') markComplete(e.target); });
+
+  // The browser blocks submit when a required field is empty or invalid,
+  // and our submit handler never runs. Report the first blocking field.
+  let invalidReported = false;
+  form.addEventListener('invalid', e => {
+    if (invalidReported) return;
+    invalidReported = true;
+    const el = e.target;
+    track('form_blocked', {
+      form_id: formId,
+      field_name: fieldName(el),
+      reason: el.validity.valueMissing ? 'missing' : el.validity.typeMismatch ? 'bad_format' : 'invalid',
+      fields_completed: state.completed.size,
+    });
+    setTimeout(() => { invalidReported = false; }, 0);
+  }, true);
+
+  // Left the page after starting the form but without a successful submit
+  const sendAbandon = () => {
+    if (!state.started || state.submitted || state.abandonSent) return;
+    state.abandonSent = true;
+    track('form_abandon', {
+      form_id: formId,
+      last_field: state.lastField || 'none',
+      fields_completed: state.completed.size,
+      fields_total: fields.length,
+      transport_type: 'beacon',
+    });
+  };
+  window.addEventListener('pagehide', sendAbandon);
 });
 
 // Free email domains blocklist
@@ -142,6 +249,8 @@ document.querySelectorAll('form[data-webhook]').forEach(form => {
         body: JSON.stringify(data),
       });
       if (!res.ok) throw new Error('Server error');
+      const state = formState.get(form);
+      if (state) state.submitted = true;
       if (form.dataset.redirect) {
         redirecting = true;
         trackThen('generate_lead', { form_id: formId }, () => {
