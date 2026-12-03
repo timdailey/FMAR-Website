@@ -71,7 +71,7 @@ Here is our own situation. Fix My AI Rank is a young domain. A check with Ubersu
 What we think is sensible for a site like ours, and probably yours:
 
 1. **Get your pages indexed.** Use Search Console to check indexing, link new pages from existing ones, and fix pages that are crawled but not indexed. Without this, nothing else counts.
-2. **Find where your category is already cited.** Run your buyer questions and log the domains AI tools link to.
+2. **Find where your category is already cited.** Run your buyer questions and log the domains AI tools link to. Our [step-by-step method for finding cited sources]({{ '/blog/find-which-sources-chatgpt-perplexity-cite/' | relative_url }}) has a worksheet.
 3. **Get listed and described accurately there.** Directories, review sites, and reference sources are common cited domains. A complete, consistent profile is an [entity signal]({{ '/glossary/entity-signals/' | relative_url }}) that AI tools can verify.
 4. **Publish material other people want to cite.** Specific, sourced, well-organized pages earn links and mentions in a way that generic posts don't. A maintained page of verified numbers, like our [AI search statistics]({{ '/blog/ai-search-statistics/' | relative_url }}), is built for this, though we can't promise it will work.
 5. **Ask, with something useful.** Writers who cover your category often welcome a relevant source. Send a short, specific note, and don't ask for a link in return for nothing.
