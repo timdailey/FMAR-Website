@@ -2,11 +2,13 @@
 layout: post
 redirect_from:
   - /2026/06/22/how-to-optimize-for-ai-search/
+  - /2026/06/16/seo-to-geo/
+  - /blog/seo-to-geo/
 title: "AI Search Optimization Guide: A Step-by-Step Roadmap for 2026"
 description: An AI search optimization (optimisation) guide with a five-step roadmap for earning citations in AI-generated answers, from unblocking crawl bots to building topical authority and measuring Share of AI Voice.
 image: /assets/images/posts/how-to-optimize-for-ai-search-thumb.webp
 date: 2026-06-22
-last_modified: 2026-11-12
+last_modified: 2026-12-07
 author: tim_dailey
 category: GEO
 tags: [AI search optimization, GEO, AI search, schema markup, topical authority, AI citations]
@@ -27,6 +29,8 @@ faq:
     a: "Technical fixes like schema markup can influence citations within weeks. Topical authority builds over months. Content cluster development typically takes three to six months before a lift is measurable. We have not found a reliable study that gives a typical improvement, so treat any promised multiple with caution. Timelines vary with your starting point and how competitive your category is."
   - q: Can traditional SEO rankings still help with AI search visibility?
     a: "Yes, but incompletely. A Writesonic analysis of more than 1 million AI Overviews estimated a 33.07% chance that the first-ranked page is cited. An Ahrefs study of 15,000 prompts found that only about 12% of links cited by ChatGPT, Gemini, and Copilot appear in Google's top 10 for the same prompt (28.6% for Perplexity). Relying on SEO rankings alone leaves much of the citation opportunity unaddressed. SEO and GEO are two distinct, complementary investments."
+  - q: Does my existing SEO work help with AI search?
+    a: "Partly. Crawlability, clean site structure, pages that answer questions directly, and depth on a topic all carry over. Keyword-focused copy and rankings as your only measure do not. Most teams should add GEO work on top of a working SEO program rather than rebuild it."
   - q: What is the biggest risk to monitor during implementation?
     a: "Citation errors are a real problem. In a Columbia Tow Center test of eight AI search tools on news queries, the tools collectively gave incorrect answers to more than 60% of queries. Monitor citation accuracy alongside citation volume. Model updates are the second major risk. A single update can shift the competitive field significantly without warning. Ongoing monitoring is a required part of the program, not an optional add-on."
   - q: What is AI search optimization?
@@ -64,6 +68,19 @@ The AI search environment now spans at least ten distinct platforms, including C
 The four primary levers for improving AI search visibility are freshness, structure, authority, and multi-platform presence. Every roadmap step below maps to one or more of these.
 
 [How SEO, GEO, and AEO differ and how to sequence investment]({{ '/blog/geo-vs-seo-difference/' | relative_url }})
+
+## If You Already Run SEO: What Carries Over and What Doesn't
+
+You don't need to rebuild a working SEO program to start. Much of it already helps, and the roadmap below adds what it was never built to do.
+
+| Carries over | Needs changing |
+|---|---|
+| Crawlable, fast pages with a clean structure | Copy written around keyword density rather than direct answers |
+| Pages that answer one question clearly under descriptive headings | Long narrative pages where the answer sits several paragraphs down |
+| Depth on a topic, built up over time and linked together | Measuring success by rankings and sessions alone |
+| Existing schema markup and FAQ content | Brand and category descriptions that differ across your site and profiles |
+
+Two cautions on the left column. Links still matter, but mostly indirectly: they help pages get crawled, indexed and ranked, which feeds the retrieval step for Google's AI features and other search-backed tools. And keyword optimization on its own does not help: in the [2023 GEO study from Princeton and collaborators](https://arxiv.org/abs/2311.09735), keyword stuffing did not improve visibility in generative answers, while adding citations, quotations and statistics did.
 
 ## The GEO Implementation Roadmap
 
@@ -162,7 +179,7 @@ Budget conversations are also harder. The ROI cycle for topical authority develo
 ## Related Reading
 
 - [Where Does ChatGPT Get Its Information? What Marketers Need to Know]({{ '/blog/where-does-chatgpt-get-its-information/' | relative_url }})
-- [From SEO to GEO: What Transfers, What Doesn't, and How to Sequence the Work]({{ '/blog/seo-to-geo/' | relative_url }})
+- [SEO vs AEO vs GEO: What's the Difference and Do You Need All Three?]({{ '/blog/geo-vs-seo-difference/' | relative_url }})
 - [How Long Does It Take to Show Up in AI Answers? A Realistic Timeline]({{ '/blog/how-long-does-it-take-to-show-up-in-ai-answers/' | relative_url }})
 - [llms.txt: What It Is, Whether It Works, and How to Create One]({{ '/blog/what-is-llms-txt/' | relative_url }})
 - [The AI Citation Checklist: 20 Checks Before You Publish a Page]({{ '/blog/ai-citation-checklist/' | relative_url }})
